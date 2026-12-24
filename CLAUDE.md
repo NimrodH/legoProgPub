@@ -58,11 +58,11 @@ Plain scripts sharing one global scope, loaded in order: `phrases.js`, `lego1.js
 - Board lines are not wrapped: about 55 characters fit in a line.
 - Hebrew board texts are laid out by hand with line breaks and leading punctuation to look right in Babylon's GUI. Check changes in the rendered scene, not in the editor.
 
-## Backend (`server's lambdas/`)
+## Backend (`server_backup/`)
 
-Reference copies of AWS Lambda functions (us-east-1). Nothing here deploys them; editing a file does not change the live function. `init_user.py` and `lego_user_data.mjs` are older than the live versions (`initUser`, `lego_users_data`), which also store an optional `experimentId`.
+Copies of the AWS Lambda functions this app uses (us-east-1), as they ran in AWS on 2026-12-24, with the table structures and API mapping templates (see `server_backup/README.md`). Nothing here deploys them; editing a file does not change the live function. After a change in AWS, update the copy.
 
-- `init_user.py`: matches the calls to `coupleURL` (a Lambda function URL). `initUser` replaces the record; any other action updates the fields it is sent. Key: `ID` + `startAutoColor`, so both must be sent every time.
-- `lego_API2DB.js` (GET) and `lego_recordModel.mjs` (POST): `/model`, table `lego_recordModel`.
-- `lego_user_data.mjs`: the click log, table `lego_users`. The client sends `user` as ID and part joined together (e.g. `830training`, or `11_830training` with experiment ID 11).
-- `lego_connect`, `lego_disconnect`, `lego_ping`, `lego_reConnect`, `lego_send_message`, `lego_update_time`: from the earlier WebSocket version, where paired participants traded time. The client no longer uses WebSockets. `updateBuySellTime`, `donePart2` and `showStartPart2` are leftovers of the same feature.
+- `lambdas/initUser.py`: matches the calls to `coupleURL` (a Lambda function URL). `initUser` replaces the record; any other action updates the fields it is sent. Key: `ID` + `startAutoColor`, so both must be sent every time.
+- `lambdas/lego_api2db.js` (GET) and `lambdas/lego_recordModel.js` (POST): `/model`, table `lego_recordModel`.
+- `lambdas/lego_users_data.js`: the click log, table `lego_users`. The client sends `user` as ID and part joined together (e.g. `830training`, or `11_830training` with experiment ID 11).
+- The Lambdas of the earlier WebSocket version, where paired participants traded time, are not copied here: they are in the `legoBuyCellCollor` repo, which still uses them. The client no longer uses WebSockets. `updateBuySellTime`, `donePart2` and `showStartPart2` are leftovers of the same feature.

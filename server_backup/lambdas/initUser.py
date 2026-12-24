@@ -10,7 +10,7 @@ def _parse_body(event):
 
 def _resp(status, payload, with_cors=False):
     headers = {"Content-Type": "application/json"}
-    if with_cors:  # only needed if you didn’t enable CORS at the Function URL
+    if with_cors:  # only needed if you didn't enable CORS at the Function URL
         headers.update({
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Headers": "Content-Type, Authorization",
@@ -37,6 +37,10 @@ def lambda_handler(event, context):
                 "startAutoColor": start_auto,
                 "group": body.get("group"),
             }
+            # Older clients send no experimentId: leave the attribute out
+            experiment_id = body.get("experimentId")
+            if experiment_id not in (None, ""):
+                item["experimentId"] = str(experiment_id)
             table.put_item(Item=item)
             return _resp(200, {"message": "initUser: item created/overwritten", "item": item})
 
@@ -68,3 +72,149 @@ def lambda_handler(event, context):
 
     except Exception as e:
         return _resp(500, {"message": "Failed to process", "error": str(e)})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

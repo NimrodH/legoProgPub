@@ -1,4 +1,3 @@
-///caled by: getway logorest /model GET
 'use strict'
 console.log('Loading function');
 var AWS = require('aws-sdk');
