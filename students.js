@@ -557,7 +557,9 @@ class Session {
         } else {///wrong move
             //this.fb.dispose()
             //this.fb = new FbMessages((step + 1) + " מהלך שגוי. הורד את האבן [<<] ונסה שוב")
-            let msg = phrase("wrongMove", { number: step + 1 });
+            ///the step to repeat. when the block was connected to another model its number is not relevant
+            let stepToRepeat = (destModel == currentModel) ? step : destModel.metadata.numOfBlocks + 1;
+            let msg = phrase("wrongMove", { step: stepToRepeat });
             let mName = currentModel.metadata.modelName;
             this.doFbMessage(msg, "textures/" + mName + step + ".JPG");
             let modelMx = currentModel.metadata.modelTitle;

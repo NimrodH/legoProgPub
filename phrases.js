@@ -606,7 +606,7 @@ const PHRASES = {
         German: "Bitte Schritt {step} in Modell ({model}) wiederholen"
     },
     wrongMove: {
-        Hebrew: "{number} מהלך שגוי. הורד את האבן [<<] ונסה שוב",
+        Hebrew: "{step} מהלך שגוי. הורד את האבן [<<] ונסה שוב",
         English: "Wrong move. Remove the block [>>] and try again",
         German: "Falscher Zug. Stein entfernen [>>] und erneut versuchen"
     },
