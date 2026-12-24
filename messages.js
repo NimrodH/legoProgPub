@@ -570,7 +570,7 @@ class Messages {
             case "B":
                 console.log("in showConnect B, part: " + currentSession.part);
                 if (currentSession.startAutoColor == "Allowed to choose") {
-                    this.showColorChooseButtons();
+                    this.hideNextButton();///initSession will show the choose buttons when the models are ready
                     this.textField.text = this.text_part1_autoColor;
                 } else {
                     this.textField.text = this.text_part1_manualColor;
@@ -812,6 +812,7 @@ class Messages {
             console.log(" coupleURL: " + coupleURL);
             postDataFuncURL(coupleURL, initialData);
             this.textField.text = "ניתן להתחיל בבנייה"
+            currentSession.colorChosen();
         }
     }
 
@@ -846,6 +847,7 @@ class Messages {
             postDataFuncURL(coupleURL, initialData);
 
             this.textField.text = "ניתן להתחיל בבנייה"
+            currentSession.colorChosen();
         }
     }
 

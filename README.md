@@ -27,7 +27,7 @@ Use a new ID for every participant: starting a session with an existing ID erase
 
 1. **Start.** Read the green board, press המשך (Continue), and enter the ID.
 2. **Training.** Practice selecting a block, coloring it, rotating it, selecting a model, and adding and removing blocks. Practice clicks are not saved.
-3. **Choice for part 1.** Even IDs choose automatic or manual colors on the board. Odd IDs are told to choose the colors themselves.
+3. **Choice for part 1.** Even IDs choose automatic or manual colors on the board, and can't start building until they do. Odd IDs are told to choose the colors themselves.
 4. **Part 1 (22 steps).** Follow the picture for each step. After a wrong connection, delete the block and try again. The clock starts at the first attempt to connect the second block, and wrong attempts don't restart it.
 5. **Summary.** The board shows the time spent on part 1.
 6. **Choice for part 2.** Every participant, even or odd, chooses automatic or manual colors, then presses המשך (Continue).

@@ -759,6 +759,9 @@ function flipY() {
 
 ///defign and highlite the conection sphere
 function doClickConnection(event) {
+    if (currentSession && currentSession.mustChooseColor) {
+        return;///user has to choose first auto/manual color on the green screen
+    }
     if (connectionInProcess) {
         currentSession.doFbMessage("לא ניתן להקליק עד שיושלם חיבור האבן הקודמת", null);
         return;

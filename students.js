@@ -42,6 +42,7 @@ class Session {
     timer;
     msgNextBtn; ///the next button we will get from messages when it creat this session
     endPart1 = false;
+    mustChooseColor = false;///true from the end of the training until user with even id choose auto/manual color for part 1
     lastStepInPart1;
     timeOfPart1;
     //timer;//
@@ -111,6 +112,10 @@ class Session {
         this.timer = new Timer()
         allowReport = true;
         console.log("allowReport set to true");
+        if (this.group == "B" && this.startAutoColor == "Allowed to choose") {
+            this.mustChooseColor = true;///block the building (see doClickConnection) until colorChosen()
+            allButtonsIsVisible(false);
+        }
 
 
         //elementsMenu.metadata.labelObj =  new FbMessages("תפריט אבני בניין",0,1,0);    
@@ -215,9 +220,25 @@ class Session {
             */
             this.runPart();
             this.initUser();
-            colorButtonsIsVisible((this.currAutoColor == "NO"))///if it is "YES we get false = hide
+            if (this.mustChooseColor) {
+                this.doFbMessage("יש לבחור במסך הירוק מאחוריך כיצד ייבחרו הצבעים, ואז להתחיל בבנייה");
+                messageBox.showColorChooseButtons();///only now, because the choice needs the models data
+            } else {
+                colorButtonsIsVisible((this.currAutoColor == "NO"))///if it is "YES we get false = hide
+            }
         }
         
+    }
+
+    ///called from messages when user choose auto/manual color for part 1
+    colorChosen() {
+        if (!this.mustChooseColor) {
+            return;
+        }
+        this.mustChooseColor = false;
+        allButtonsIsVisible(true);
+        colorButtonsIsVisible(this.currAutoColor == "NO");
+        this.runPart();///show the instruction of the first step
     }
 
     async  initUser() {
