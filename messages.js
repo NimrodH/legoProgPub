@@ -75,7 +75,7 @@ class Messages {
 
 באפשרותך להמשיך כפי שפעלת עד כה ולבצע את בחירת הצבעים בעצמך
 
-או לשנות את ההחלטה ולקבל את היכולת שהמערכת תבצע עבורך 
+או לשנות את דרך העבודה ולקבל את היכולת שהמערכת תבצע עבורך 
 
 את בחירת הצבעים באופן אוטומטי
 `
@@ -106,10 +106,9 @@ class Messages {
 
  אם להמשיך להשתמש ביכולת האוטומטית לבחירת הצבע
 
-.או לבצע את השלב הזה ללא תמיכה אוטומטית 
+או לבצע את השלב הזה ללא תמיכה אוטומטית 
 
-ולבחור את הצבעים בעצמך
-
+.ולבחור את הצבעים בעצמך
 
 (לחץ המשך)
 
@@ -612,11 +611,12 @@ class Messages {
         let timeOfpart1 = currentSession.timer.secToTimeString(timeToShow);///was wrong: currTime
         if (currentSession.currAutoColor == "NO") { ///קונה
             const firstLine = " עד כה השקעת " + timeOfpart1 + " דקות בבנית 22 צעדים "
-            const initialText = firstLine + this.text_part2_manualColor_1
+            ///trim the empty lines around the text, otherwise the text is too high and the first line (the time) is cut
+            const initialText = "\n\n\n" + firstLine + "\n\n" + this.text_part2_manualColor_1.trim()
             this.textField.text = initialText///to take it out we need declare initialText before as variable
         } else {/// מוכר
             const firstLine = " עד כה השקעת " + timeOfpart1 + " דקות בבנית 22 צעדים "
-            const initialText = "\n" + firstLine + this.text_part2_autoColor_1
+            const initialText = "\n\n\n" + firstLine + "\n\n" + this.text_part2_autoColor_1.trim()
             this.textField.text = initialText
         }
 
