@@ -332,26 +332,24 @@ class Messages {
 
     showEditID() {
         this.currentScreen = "editID";
-        this.textField.text = "יש ללחוץ (להקליק) בתוך השדה השחור" + "\n" + "" + "\n" +
-            "לאחר שנפתחה המקלדת, יש להזין את " + "\n" +
-            "המספר שקיבלת ממנהלת הניסוי " + "\n" + "" + "\n" +
-            "לסיום לחצ/י המשך"
+        this.textField.text = "יש ללחוץ (להקליק) בתוך כל שדה שחור" + "\n" +
+            "ולאחר שנפתחה המקלדת, להזין את" + "\n" +
+            "המספרים שקיבלת ממנהלת הניסוי" + "\n" +
+            "אם לא קיבלת מספר ניסוי, יש להשאירו ריק" + "\n" +
+            "לסיום לחצ/י המשך" + "\n\n\n\n\n"
 
         this.nextButton.isEnabled = false;
 
-        let inputTextArea = new BABYLON.GUI.InputText('id', "");
-        inputTextArea.height = "40px";
-        inputTextArea.color = "white";
-        inputTextArea.fontSize = 48;
-        inputTextArea.top = "-120px";
-        inputTextArea.height = "70px";
-        inputTextArea.width = "200px";
-        inputTextArea.onTextChangedObservable.add(() => this.nextButton.isEnabled = true);
-        this.advancedTexture.addControl(inputTextArea);
+        this.addIdField("experimentId", "מספר ניסוי", "170px");
+        let userIdField = this.addIdField("id", "מספר משתתף/ת", "-170px");
+        ///the experiment ID is optional, the user ID is not
+        userIdField.onTextChangedObservable.add(() => this.nextButton.isEnabled = userIdField.text.trim() !== "");
 
         const keyboard = new BABYLON.GUI.VirtualKeyboard("vkb");
         keyboard.addKeysRow(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "\u2190"]);
-        keyboard.connect(inputTextArea);
+        ///one keyboard for both fields: it types into the field that was clicked last
+        keyboard.connect(this.advancedTexture.getControlByName("experimentId"));
+        keyboard.connect(userIdField);
         keyboard.top = "-10px";
         keyboard.scaleY = 2;
         keyboard.scaleX = 2;
@@ -359,20 +357,41 @@ class Messages {
         this.advancedTexture.addControl(keyboard);
     }
 
+    ///input field with a label above it, for showEditID
+    addIdField(name, labelText, left) {
+        let label = new BABYLON.GUI.TextBlock(name + "Label", labelText);
+        label.color = "white";
+        label.fontSize = 34;
+        label.top = "-185px";
+        label.left = left;
+        label.height = "50px";
+        label.width = "320px";
+        this.advancedTexture.addControl(label);
+
+        let inputField = new BABYLON.GUI.InputText(name, "");
+        inputField.color = "white";
+        inputField.fontSize = 48;
+        inputField.top = "-120px";
+        inputField.left = left;
+        inputField.height = "70px";
+        inputField.width = "200px";
+        this.advancedTexture.addControl(inputField);
+        return inputField;
+    }
+
     doneEditID() {
-        let idInputfield = this.advancedTexture.getControlByName("id");
-        let theId = idInputfield.text;
-        //console.log("theId: " + theId);
-        this.advancedTexture.removeControl(idInputfield);
-        idInputfield.dispose();
-        let idKeyboard = this.advancedTexture.getControlByName("vkb");
-        this.advancedTexture.removeControl(idKeyboard);
-        idKeyboard.dispose();
+        let theId = this.advancedTexture.getControlByName("id").text.trim();
+        let experimentId = this.advancedTexture.getControlByName("experimentId").text.trim();
+        for (const name of ["id", "idLabel", "experimentId", "experimentIdLabel", "vkb"]) {
+            let control = this.advancedTexture.getControlByName(name);
+            this.advancedTexture.removeControl(control);
+            control.dispose();
+        }
         if (theId == "record") {
             ///no session. will continue in showModel2record when we will return "record"
         }
         else {
-            currentSession = new Session(theId);
+            currentSession = new Session(theId, experimentId);
         }
         return theId;
     }

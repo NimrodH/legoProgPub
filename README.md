@@ -12,20 +12,22 @@ Each participant builds four models (M1–M4) step by step, following a picture 
 
 Each participant works and decides **alone**. Trading this option between two participants is not active in the current version (see [below](#trading-between-two-participants-not-active)).
 
-### Participant ID
+### Experiment ID and participant ID
 
-The ID given by the experimenter sets the starting condition:
+The experimenter gives each participant a participant ID and, optionally, an experiment ID. Both are entered on the same screen. With an experiment ID, the participant's results are saved under `experiment_participant` (e.g. `11_830`), so the same participant ID can be used in different experiments. Without one, they are saved under the participant ID alone.
+
+The participant ID (not the experiment ID) sets the starting condition:
 
 | ID | Part 1 | Part 2 |
 |---|---|---|
 | Even (e.g. 830) | Chooses automatic (+3 minutes) or manual colors | Chooses automatic (+2 minutes) or manual colors |
 | Odd (e.g. 831) | Manual colors only | Chooses automatic (+2 minutes) or manual colors |
 
-Use a new ID for every participant: starting a session with an existing ID erases the results saved in its participant record.
+Use a new participant ID for every participant in an experiment: starting a session with an existing combination of experiment ID and participant ID erases the results saved in its participant record.
 
 ### Steps
 
-1. **Start.** Read the green board, press המשך (Continue), and enter the ID.
+1. **Start.** Read the green board, press המשך (Continue), and enter the experiment ID (if there is one) and the participant ID.
 2. **Training.** Practice selecting a block, coloring it, rotating it, selecting a model, and adding and removing blocks. Practice clicks are not saved.
 3. **Choice for part 1.** Even IDs choose automatic or manual colors on the board, and can't start building until they do. Odd IDs are told to choose the colors themselves.
 4. **Part 1 (22 steps).** Follow the picture for each step. After a wrong connection, delete the block and try again. The clock starts at the first attempt to connect the second block, and wrong attempts don't restart it.
@@ -40,6 +42,7 @@ With automatic colors on, the color buttons are hidden. Rotating, selecting poin
 
 - Per participant: the first and second color choices (`firstColorState`, `secondColorState`: `auto` or `manual`) and the time of each part (`part1Time`, `part2Time`).
 - Per click: every action, including whether each connection was correct.
+- In both: the experiment ID (`experimentId`), if one was entered.
 
 **The saved times do not include the penalty.** For the final score, the experimenter adds 3 minutes to part 1 if `firstColorState` is `auto`, and 2 minutes to part 2 if `secondColorState` is `auto`.
 

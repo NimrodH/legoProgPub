@@ -17,6 +17,7 @@ There is no build, package manager, linter or test suite. Babylon and its plugin
 **There is no test backend.** A local run uses the same AWS endpoints as production (`tableURL`, `coupleURL`, `usersURL` in `lego1.js`). Loading the page writes nothing, but going through the training screens to the end starts a session and writes real records.
 
 - `initUser` overwrites the whole participant record, so reusing a participant's ID erases their stored times and choices.
+- `Session.userId` is the database ID: `experimentId_participantId`, or the participant ID alone when no experiment ID was typed. Use `Session.participantId` (the ID as typed) for even/odd and the test IDs.
 - For test runs use ID `666` (even) or `667` (odd): `enforceTraining` is turned off and the build has 6 stages instead of 44. These still write to the database.
 - Typing the ID `record` or `takePics` opens an authoring mode without the experiment. The on-screen ID keyboard has digits only, so these need a physical keyboard. In `record` mode, Save writes to the model table that drives the experiment.
 
@@ -56,9 +57,9 @@ Plain scripts sharing one global scope, loaded in order: `lego1.js`, `students.j
 
 ## Backend (`server's lambdas/`)
 
-Reference copies of AWS Lambda functions (us-east-1). Nothing here deploys them; editing a file does not change the live function.
+Reference copies of AWS Lambda functions (us-east-1). Nothing here deploys them; editing a file does not change the live function. `init_user.py` and `lego_user_data.mjs` are older than the live versions (`initUser`, `lego_users_data`), which also store an optional `experimentId`.
 
 - `init_user.py`: matches the calls to `coupleURL` (a Lambda function URL). `initUser` replaces the record; any other action updates the fields it is sent. Key: `ID` + `startAutoColor`, so both must be sent every time.
 - `lego_API2DB.js` (GET) and `lego_recordModel.mjs` (POST): `/model`, table `lego_recordModel`.
-- `lego_user_data.mjs`: the click log, table `lego_users`. The client sends `user` as ID and part joined together (e.g. `830training`).
+- `lego_user_data.mjs`: the click log, table `lego_users`. The client sends `user` as ID and part joined together (e.g. `830training`, or `11_830training` with experiment ID 11).
 - `lego_connect`, `lego_disconnect`, `lego_ping`, `lego_reConnect`, `lego_send_message`, `lego_update_time`: from the earlier WebSocket version, where paired participants traded time. The client no longer uses WebSockets. `updateBuySellTime`, `donePart2` and `showStartPart2` are leftovers of the same feature.
