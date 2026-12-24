@@ -52,6 +52,10 @@ With automatic colors on, the color buttons are hidden. Rotating, selecting poin
 
 **The saved times do not include the penalty.** For the final score, the experimenter adds 3 minutes to part 1 if `firstColorState` is `auto`, and 2 minutes to part 2 if `secondColorState` is `auto`.
 
+### Known issue: wrong step number
+
+In Hebrew, the message shown after a wrong connection ends with a number that is one higher than the step to repeat (for example, 4 when step 3 has to be repeated). The picture above the message is the correct one, and so is the step number in the message shown after the block is deleted. The English and German messages have no number. The saved data is not affected.
+
 ### Trading between two participants (not active)
 
 An earlier version let a pair with consecutive IDs (e.g. 830 and 831) trade the automatic color option between part 1 and part 2. It was removed from the app in September 2025, and only unused parts of it remain in the code. It worked like this:
