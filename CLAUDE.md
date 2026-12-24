@@ -8,7 +8,7 @@ A WebXR (VR headset) research experiment built with Babylon.js. A participant fo
 
 ## Running and deploying
 
-There is no build, package manager, linter or test suite. Babylon and its plugins load from the `preview.babylonjs.com` CDN, unpinned, so a new Babylon release can break the app without any change here.
+There is no build, package manager, linter or test suite. Babylon and its plugins load from the Babylon CDN, pinned to 9.38.1 in `index.html`; change the version in all those script tags together.
 
 - Run locally: `python -m http.server 8000`, then open http://localhost:8000 (also the `lego` entry in `.claude/launch.json`).
 - Syntax check: `node --check lego1.js` (same for `students.js`, `messages.js`).
@@ -49,6 +49,7 @@ Plain scripts sharing one global scope, loaded in order: `lego1.js`, `students.j
 ### Gotchas
 
 - Colors are compared by object reference (`colorVector2Name`). Always assign the shared constants through `colorName2Vector()`; an equal but new `Color3` or a clone breaks the lookup.
+- Babylon rewrites `mesh.rotation` in place in `setParent`, and since 9.38.0 may express the same orientation with different Euler values. Read rotations only through `rotationVector2Name()` (compares orientations) and assign them only through `rotationName2Vector()` (returns a copy).
 - Rotation names differ from button names: `flipX` sets `rotationY`, `flipY` sets `rotationZ`, `flipZ` sets `rotationX`. The database stores the rotation constant's name; the click log stores the button's.
 - User actions travel as a `reportClick` window event, handled by both `Messages` (enabling the Next button in training) and `Session` (logging). Logging is off until `initSession()` sets `allowReport`.
 - Hebrew board texts are laid out by hand with line breaks and leading punctuation to look right in Babylon's GUI. Check changes in the rendered scene, not in the editor.
