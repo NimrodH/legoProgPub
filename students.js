@@ -422,7 +422,8 @@ class Session {
         let step = newElement.metadata.blockNum;
         let destModelLabel = this.modelInConnectedStage[this.connectedStage];
         let destModel = getModel(destModelLabel);
-        if (this.connectedStage == 1) {
+        ///start only once: after a wrong connection we are here again in the same stage
+        if (this.connectedStage == 1 && !this.timer.firstTime) {
             this.timer.startTimer();
         }
         //console.log("step: " + step);
