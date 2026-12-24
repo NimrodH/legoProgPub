@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A WebXR (VR headset) research experiment built with Babylon.js. A participant follows picture instructions to assemble four LEGO-like models, while every click and the time per part are recorded in AWS. In-world instructions are mostly Hebrew; step prompts are English.
+A WebXR (VR headset) research experiment built with Babylon.js. A participant follows picture instructions to assemble four LEGO-like models, while every click and the time per part are recorded in AWS. In-world texts are in Hebrew (default), English or German, chosen by the `lang` URL parameter (`/?lang=English`).
 
 ## Running and deploying
 
 There is no build, package manager, linter or test suite. Babylon and its plugins load from the Babylon CDN, pinned to 9.38.1 in `index.html`; change the version in all those script tags together.
 
 - Run locally: `python -m http.server 8000`, then open http://localhost:8000 (also the `lego` entry in `.claude/launch.json`).
-- Syntax check: `node --check lego1.js` (same for `students.js`, `messages.js`).
+- Syntax check: `node --check lego1.js` (same for `phrases.js`, `students.js`, `messages.js`).
 - Deploy: GitHub Pages serves the root of `master` at https://nimrodh.github.io/legoProgPub/, so **a push to `master` goes live to participants**. There is no `main` or `develop` branch.
 
 **There is no test backend.** A local run uses the same AWS endpoints as production (`tableURL`, `coupleURL`, `usersURL` in `lego1.js`). Loading the page writes nothing, but going through the training screens to the end starts a session and writes real records.
@@ -23,8 +23,9 @@ There is no build, package manager, linter or test suite. Babylon and its plugin
 
 ## Architecture
 
-Plain scripts sharing one global scope, loaded in order: `lego1.js`, `students.js`, `messages.js`, then the inline script in `index.html`. They depend on each other's globals (`scene`, `currentSession`, `currentModel`, `near`, `messageBox`, `elementsMenu`), some of which are declared in the inline script.
+Plain scripts sharing one global scope, loaded in order: `phrases.js`, `lego1.js`, `students.js`, `messages.js`, then the inline script in `index.html`. They depend on each other's globals (`scene`, `currentSession`, `currentModel`, `near`, `messageBox`, `elementsMenu`), some of which are declared in the inline script.
 
+- `phrases.js`: every text the participant sees, in all languages. Use `phrase("name", { step: 3 })`; don't write UI text in the other files. Names saved in the database or used as button names (`red`, `connect`) are not translated.
 - `index.html`: scene, camera, XR setup, and the HTTP helpers (`getData`, `postData`, `postDataFuncURL`).
 - `lego1.js`: blocks and models: selecting connection points, connect/delete, colors, rotation, worlds (skyboxes), record and rebuild.
 - `students.js`: `Session`, the experiment logic: stage order, checking each step, timing and reporting.
@@ -53,6 +54,8 @@ Plain scripts sharing one global scope, loaded in order: `lego1.js`, `students.j
 - Babylon rewrites `mesh.rotation` in place in `setParent`, and since 9.38.0 may express the same orientation with different Euler values. Read rotations only through `rotationVector2Name()` (compares orientations) and assign them only through `rotationName2Vector()` (returns a copy).
 - Rotation names differ from button names: `flipX` sets `rotationY`, `flipY` sets `rotationZ`, `flipZ` sets `rotationX`. The database stores the rotation constant's name; the click log stores the button's.
 - User actions travel as a `reportClick` window event, handled by both `Messages` (enabling the Next button in training) and `Session` (logging). Logging is off until `initSession()` sets `allowReport`.
+- `<<` and `>>` inside Hebrew text are displayed mirrored, so the Hebrew phrases have them reversed compared to English and German (on the buttons, add is `< <` and delete is `> >`).
+- Board lines are not wrapped: about 55 characters fit in a line.
 - Hebrew board texts are laid out by hand with line breaks and leading punctuation to look right in Babylon's GUI. Check changes in the rendered scene, not in the editor.
 
 ## Backend (`server's lambdas/`)

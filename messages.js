@@ -23,7 +23,7 @@ class Messages {
         this.advancedTexture.background = 'green'
 
 
-        this.nextButton = BABYLON.GUI.Button.CreateSimpleButton("but1", "המשך");
+        this.nextButton = BABYLON.GUI.Button.CreateSimpleButton("but1", phrase("btnContinue"));
         this.nextButton.width = 0.5;
         this.nextButton.height = 0.4;
         this.nextButton.color = "white";
@@ -38,106 +38,7 @@ class Messages {
 
         this.addColorChooseButtons();
 
-        this.text_part1_autoColor = `
-                    
-                    
-
-        
-                    לפניך שני בסיסים לבנייה מימין ומשמאל
-ובהמשך יופיעו עוד שני בסיסים מאחורי אבני הבנין .  בחר האם
-תרצה שהמערכת תבחר עבורך את צבעי החלקים באופן אוטומטי
-אבל תתווסף לתוצאה שלך תוספת זמן של 3 דקות.  לדוגמא
-אם תסיים את השלב הזה תוך 9 דקות, הזמן שייחשב לציון הסופי
-יהיה 12 דקות. או שתבחר את הצבעים בעצמך, כמו בתרגול
-ואז הזמן שיירשם הוא הזמן המדויק שתבצע בפועל, ללא תוספות
-
-`
-        this.text_part1_manualColor = `
-
-
-
-
-לפניך שני בסיסים לבנייה מימין ומשמאל
-
-.ובהמשך יופיעו עוד שני בסיסים מאחורי אבני הבנין
-
-.בשלב זה עליך לבחור את הצבעים בעצמך כמו בתרגול
-
-
-ניתן להתחיל בבנייה  עכשיו
-`
-        this.text_part2_manualColor_1 = `
-
-
-
-
-ביצעת את המשימה ללא היכולת שהמערכת תבחר עבורך את הצבע
-
-באפשרותך להמשיך כפי שפעלת עד כה ולבצע את בחירת הצבעים בעצמך
-
-או לשנות את דרך העבודה ולקבל את היכולת שהמערכת תבצע עבורך 
-
-את בחירת הצבעים באופן אוטומטי
-`
-        this.text_part2_manualColor_2 = `
-        
-
-
-
-אם תבחר/י לרכוש את היכולת שהמערכת תבצע עבורך 
-את בחירת הצבעים באופן אוטומטי,  תתווסף באופן אוטומטי
-.תוספת של 2 דקות לזמן הביצוע שלך כפי שיירשם במערכת
-,לדוגמא, אם תסיים את השלב הזה תוך 9 דקות 
-.הזמן שייחשב לציון הסופי יהיה 11 דקות
-אם תבחר לבצע את הבחירה בעצמך, ההמשך יתבצע כמו בתרגול
-.והזמן שיירשם יהיה זמן מדויק, ללא תוספת 
-
-:בחר את הדרך שבה ברצונך להמשיך
-`
-
-        this.text_part2_autoColor_1 = `
-
-
-
-
-השתמשת ביכולת שהמערכת בחרה עבורך את הצבעים באופן אוטומטי 
-
- ובשל כך נוספו לזמן שלך 3 דקות. כעת, תוכל לבחור 
-
- אם להמשיך להשתמש ביכולת האוטומטית לבחירת הצבע
-
-או לבצע את השלב הזה ללא תמיכה אוטומטית 
-
-.ולבחור את הצבעים בעצמך
-
-(לחץ המשך)
-
-`
-
-        this.text_part2_autoColor_2 = `
-
-
-
-
-אם תבחר/י להמשיך עם היכולת
-,תתווסף הפעם תוספת של 2 דקות לזמן הביצוע שלך
-
-,לדוגמא, אם תסיים את השלב הזה תוך 9 דקות
-.הזמן שייחשב לציון הסופי יהיה 11 דקות
-
-אם תבחר לבצע את הבחירה בעצמך, שלב זה יתבצע כמו בתרגול
-
-.והזמן שיירשם יהיה זמן מדויק, ללא תוספת
-
-:בחר את הדרך שבה ברצונך להמשיך
-
-`
-
-
-        const initialText = "במסך זה יופיעו הנחיות" + "\n" + 
-            "מאחוריך מספר לבנים לבניית המודל" + "\n" + 
-            "[אחרי שראינו את האבנים יש להקליק על כפתור [המשך" + "\n" + 
-            "הקלקה פרושה להצביע עם הקרן על הכפתור וללחוץ על ההדק";
+        const initialText = phrase("init");
 
         let text1 = this.textField;
         text1.text = initialText;//"Hello world";
@@ -177,7 +78,7 @@ class Messages {
 
         this.autoColorButton = BABYLON.GUI.Button.CreateSimpleButton(
             "autoColorBtn",
-            "שהמערכת תבחר את הצבעים עבורי "
+            phrase("btnAutoColor")
         );
         this.autoColorButton.width = 0.8;
         this.autoColorButton.height = "70px";
@@ -191,7 +92,7 @@ class Messages {
 
         this.manualColorButton = BABYLON.GUI.Button.CreateSimpleButton(
             "manualColorBtn",
-            "מעדיף/ה לבחור את הצבעים בעצמי"
+            phrase("btnManualColor")
         );
         this.manualColorButton.width = 0.8;
         this.manualColorButton.height = "70px";
@@ -332,16 +233,12 @@ class Messages {
 
     showEditID() {
         this.currentScreen = "editID";
-        this.textField.text = "יש ללחוץ (להקליק) בתוך כל שדה שחור" + "\n" +
-            "ולאחר שנפתחה המקלדת, להזין את" + "\n" +
-            "המספרים שקיבלת ממנהלת הניסוי" + "\n" +
-            "אם לא קיבלת מספר ניסוי, יש להשאירו ריק" + "\n" +
-            "לסיום לחצ/י המשך" + "\n\n\n\n\n"
+        this.textField.text = phrase("editID");
 
         this.nextButton.isEnabled = false;
 
-        this.addIdField("experimentId", "מספר ניסוי", "170px");
-        let userIdField = this.addIdField("id", "מספר משתתף/ת", "-170px");
+        this.addIdField("experimentId", phrase("experimentIdLabel"), "170px");
+        let userIdField = this.addIdField("id", phrase("participantIdLabel"), "-170px");
         ///the experiment ID is optional, the user ID is not
         userIdField.onTextChangedObservable.add(() => this.nextButton.isEnabled = userIdField.text.trim() !== "");
 
@@ -401,7 +298,7 @@ class Messages {
         near = createNearMenu("record");
         /////near.isVisible = true;
 
-        this.textField.text = "שם המודל"
+        this.textField.text = phrase("modelName");
 
         let inputTextArea = new BABYLON.GUI.InputText('id', "");
         inputTextArea.height = "40px";
@@ -427,7 +324,7 @@ class Messages {
         this.currentScreen = "end";
         let idInputfield = this.advancedTexture.getControlByName("id");
         let theId = idInputfield.text;
-        currentModel = createModel(theId, "for record", -5, 0, -5);
+        currentModel = createModel(theId, phrase("forRecord"), -5, 0, -5);
         this.advancedTexture.removeControl(idInputfield);
         idInputfield.dispose();
         let idKeyboard = this.advancedTexture.getControlByName("vkb");
@@ -442,7 +339,7 @@ class Messages {
         near = createNearMenu("takePics");///for now create regular no record menu
         /////near.isVisible = true;
 
-        this.textField.text = "שם המודל"
+        this.textField.text = phrase("modelName");
 
         let inputTextArea = new BABYLON.GUI.InputText('id', "");
         inputTextArea.height = "40px";
@@ -507,7 +404,7 @@ class Messages {
     */
     showSelectBlock() {
         this.currentScreen = "selectBlock";
-        this.textField.text = "ניתן לבחור את אחת מאבני הבניין שמאחוריך" + "\n" + "על ידי לחיצה (הקלקה) על אחת מן הבליטות" + "\n" + " המופיעות על גבי האבן" + "\n" + " לחיצה תצבע את הבליטה בצבע צהוב" + "\n" + "" + "\n" + "נא בחר/י את האבן הארוכה ביותר" + "\n" + " ואז לחצ/י על המשך"
+        this.textField.text = phrase("selectBlock");
         if (enforceTraining) {
             this.nextButton.isEnabled = false;//////to allow only after clicking
         }
@@ -520,7 +417,7 @@ class Messages {
         //near = {}; ////N1/5 (=without comment)
         /////near.isVisible = true;
         //    this.textField.text = "מעל האבנים מופיע עכשיו מאחוריך פאנל כחול עם כפתורים" + "\n" + " ניתן לגרור אותו לכל מקום במסך" + "\n" + "" + "\n" + "הכפתורים יפעלו על האבן שנבחרה:" + "\n" + "" + "\n" + " [ red ] כפתורים לבחירת צבע לדוגמא " + "\n" + "  אבן שוכבת אופקית [ / ]" + "\n" + "אבן עומדת [ | ]" + "\n" + "אבן שוכבת אנכית [ -- ] "
-        this.textField.text = "מעל אבני הבניין, מופיע לוח עם כפתורים שונים" + "\n" + " שישמשו אותך לאורך הניסוי" + "\n" + "" + "\n" + "נא לחצ/י על כפתור" + "\n" + " לבחירת צבע אדום לאבן" + "\n" + " [red] "
+        this.textField.text = phrase("colorButtons");
         if (enforceTraining) {
             this.nextButton.isEnabled = false;
         }
@@ -528,7 +425,7 @@ class Messages {
 
     showRotateButtons() {
         this.currentScreen = "rotateButtons";
-        this.textField.text = "" + "\n" + " לרשותך גם כפתורים לסיבוב האבן" + "\n" + "" + "\n" + "הכפתורים יפעלו על האבן שנבחרה:" + "\n" + "" + "\n" + " סובב/י את האבן למצב עומד על ידי בחירת כפתור מתאים " + "\n" + "  אבן שוכבת אופקית [ / ]" + "\n" + "אבן עומדת [ | ]" + "\n" + "אבן שוכבת אנכית [ -- ] "
+        this.textField.text = phrase("rotateButtons");
         //    this.textField.text = "מעל האבנים מופיע עכשיו מאחוריך פאנל כחול עם כפתורים" + "\n" + " ניתן לגרור אותו לכל מקום במסך" + "\n" + "" + "\n" + "הכפתורים יפעלו על האבן שנבחרה:" + "\n" + "" + "\n" + " [ red ] כפתורים לבחירת צבע לדוגמא " + "\n" + "  אבן שוכבת אופקית [ / ]" + "\n" + "אבן עומדת [ | ]" + "\n" + "אבן שוכבת אנכית [ -- ] "
         if (enforceTraining) {
             this.nextButton.isEnabled = false;
@@ -541,11 +438,7 @@ class Messages {
             this.nextButton.isEnabled = false;
         }
         /////
-        this.textField.text = "משמאלך בסיס למודל" + "\n" + "" + "\n" +
-            "בחר/י את המודל" + "\n" + " M1 " + "\n" +
-            "על ידי לחיצה (הקלקה) על הבליטה שבו" + "\n" +
-            " כך שהיא תיצבע בצבע צהוב" + "\n" + "" + "\n" +
-            "לאחר מכן לחצ/י המשך";
+        this.textField.text = phrase("modelScreen");
         /*
         switch (currentSession.group) {
             case "A":
@@ -572,27 +465,21 @@ class Messages {
             this.nextButton.isEnabled = false;
         }
         this.currentScreen = "trainingScreen";
-        this.textField.text = "לפני הוספת אבן למודל יש לבחור בליטה במודל" + "\n" + " ובליטה בחלק המתחבר כך שיצבעו בצבע צהוב" + "\n" + " לאחר מכן יש ללחוץ על כפתור [>>]. לאחר " + "\n" + "לחיצה על כפתור זה, האבן תוצמד למודל" + "\n" + " והנקודות שנבחרו יתלכדו" + "\n" + "" + "\n" + "להסרת האבן האחרונה שנוספה למודל " + "\n" + "יש ללחוץ על כפתור [<<].כעת " + "\n" + "חבר/י מספר אבנים למודל על פי הנחיות המנחה"
+        this.textField.text = phrase("trainingScreen");
     }
     showConnect() {
         this.currentScreen = "connect";
-        let msgBuySell;
         switch (currentSession.group) {
             case "A":
-                this.textField.text = "מימינך ומשמאלך בסיסים לשני מודלים" + "\n" +
-                    "מאחורי אבני הבניין ישנם שני בסיסים נוספים" + "\n\n" +
-                    msgBuySell + "\n\n" +
-                    "רק לאחר קבלת הוראה מהמנחה ניתן " + "\n" +
-                    "להתחיל לבנות את המודלים בהתאם" + "\n" +
-                    "להסברים שיופיעו מעל אבני הבניין. בהצלחה";
+                this.textField.text = phrase("groupAConnect");
                 break;
             case "B":
                 console.log("in showConnect B, part: " + currentSession.part);
                 if (currentSession.startAutoColor == "Allowed to choose") {
                     this.hideNextButton();///initSession will show the choose buttons when the models are ready
-                    this.textField.text = this.text_part1_autoColor;
+                    this.textField.text = phrase("part1AutoColor");
                 } else {
-                    this.textField.text = this.text_part1_manualColor;
+                    this.textField.text = phrase("part1ManualColor");
                     this.hideNextButton();
                 }
                 /*
@@ -606,12 +493,7 @@ class Messages {
                 break;
 
             case "C":
-                this.textField.text = "משמאלך שוב הבסיס למודל" + "\n" +
-                    "שלושה מודלים נוספים יוצגו לפניך בהמשך" + "\n\n" +
-                    msgBuySell + "\n\n" +
-                    "רק לאחר קבלת הוראה מהמנחה ניתן " + "\n" +
-                    "להתחיל לבנות את המודלים בהתאם" + "\n" +
-                    "להסברים שיופיעו מעל אבני הבניין. בהצלחה";
+                this.textField.text = phrase("groupCConnect");
                 break;
             default:
                 break;
@@ -629,13 +511,13 @@ class Messages {
         console.log("showPart2_1 currentSession.currAutoColor: " + currentSession.currAutoColor);
         let timeOfpart1 = currentSession.timer.secToTimeString(timeToShow);///was wrong: currTime
         if (currentSession.currAutoColor == "NO") { ///קונה
-            const firstLine = " עד כה השקעת " + timeOfpart1 + " דקות בבנית 22 צעדים "
+            const firstLine = phrase("part1Time", { time: timeOfpart1 })
             ///trim the empty lines around the text, otherwise the text is too high and the first line (the time) is cut
-            const initialText = "\n\n\n" + firstLine + "\n\n" + this.text_part2_manualColor_1.trim()
+            const initialText = "\n\n\n" + firstLine + "\n\n" + phrase("part2AfterManual_1").trim()
             this.textField.text = initialText///to take it out we need declare initialText before as variable
         } else {/// מוכר
-            const firstLine = " עד כה השקעת " + timeOfpart1 + " דקות בבנית 22 צעדים "
-            const initialText = "\n\n\n" + firstLine + "\n\n" + this.text_part2_autoColor_1.trim()
+            const firstLine = phrase("part1Time", { time: timeOfpart1 })
+            const initialText = "\n\n\n" + firstLine + "\n\n" + phrase("part2AfterAuto_1").trim()
             this.textField.text = initialText
         }
 
@@ -668,10 +550,10 @@ class Messages {
         this.currentScreen = "part2_2";
         console.log("showPart2_2 currentSession.currAutoColor: " + currentSession.currAutoColor);
         if (currentSession.currAutoColor == "NO") {///קונה
-            const initialText = this.text_part2_manualColor_2
+            const initialText = phrase("part2AfterManual_2")
             this.textField.text = initialText;///to take it out we need declare initialText before as variable
         } else {///מוכר
-            const initialText = this.text_part2_autoColor_2
+            const initialText = phrase("part2AfterAuto_2")
             this.textField.text = initialText;
         }
 
@@ -702,7 +584,7 @@ class Messages {
         */
     }
     donePart2() {
-        this.textField.text = "יש להמתין לתשובת בן הזוג"; ///will be ovrighten by server if needed
+        this.textField.text = phrase("waitForPartner"); ///will be ovrighten by server if needed
         let buyInputfield = this.advancedTexture.getControlByName("time4Buy");
         let buyTime = buyInputfield.text;
         console.log("part2 buyTime: " + buyTime);
@@ -742,22 +624,14 @@ class Messages {
         console.log("mySecondsOffered: " + mySecondsOffered + "pairSecondsOffered: " + pairSecondsOffered + "timeAdded: " + timeAdded);
         if (isDealdone) {///מחליפים
             if (currentSession.startAutoColor == "Allowed to choose") {///היה מוכר
-                theMessage = "העסקה התבצעה, ירדו לך " + "\n" +
-                    "" + timeAdded + "" + "\n" +
-                    "דקות מזמן המבחן לצורך חישוב הבונוס. " + "\n" +
-                    "כעת ימשיכו 22 הצעדים הבאים" + "\n" +
-                    "לחץ המשך כדי להתחיל"
+                theMessage = phrase("dealDoneSeller", { timeAdded: timeAdded });
                 currentSession.currAutoColor = "NO";
             } else { ///היה קונה
-                theMessage = "העסקה התבצעה, התווספו לך " + "\n" + timeAdded + "\n" +
-                    "דקות לזמן המבחן לצורך חישוב הבונוס" + "\n" +
-                    "כעת ימשיכו 22 הצעדים הבאים" + "\n" +
-                    "לחץ המשך כדי להתחיל"
+                theMessage = phrase("dealDoneBuyer", { timeAdded: timeAdded });
                 currentSession.currAutoColor = "YES";
             }
         } else {///לא מחליפים
-            theMessage = "העסקה לא התבצעה. כעת ימשיכו 22 הצעדים הבאים" + "\n" +
-                "לחץ המשך כדי להתחיל"
+            theMessage = phrase("noDeal");
         }
         this.textField.text = theMessage;
         this.nextButton.isEnabled = true;
@@ -767,19 +641,19 @@ class Messages {
     showExamA() {
         this.nextButton.isEnabled = true;
         this.currentScreen = "examA";
-        this.textField.text = "בשלב הבא יש לבנות מודל במינימום זמן" + "\n" + "מי שיסיים את הבנייה בשלב זה ובשלב" + "\n" + "הבא בזמן המהיר ביותר, יקבל בונוס" + "\n" + "נא לחצ/י המשך ואז הסתובב/י והתחל/י בבנייה"
+        this.textField.text = phrase("examA");
     }
 
     showExamB() {
         this.nextButton.isEnabled = true;
         this.currentScreen = "examB";
-        this.textField.text = "הגעת לשלב האחרון בו יש לבנות שני מודלים במינימום זמן" + "\n" + "מי שיסיים את הבנייה של השלב הזה והשלב" + "\n" + " הקודם בזמן הקצר ביותר יקבל בונוס" + "\n" + "נא לחצ/י המשך ואז הסתובב/י והתחל/י בבנייה"
+        this.textField.text = phrase("examB");
     }
 
     showLastScreen() {
         //this.currentScreen.
         this.currentScreen = "lastScreen";
-        this.textField.text = "תודה רבה. הורד את המשקפיים והחזר אותם לנסיין"
+        this.textField.text = phrase("lastScreen");
         this.nextButton.isEnabled = false;
         currentSession.endSession();
     }
@@ -811,7 +685,7 @@ class Messages {
         if (this.currentScreen == "part2_2") {
             console.log("in handleAutoColorClick part: " + currentSession.part);
             console.log("cuurentScreen: " + this.currentScreen);
-            this.textField.text = "לחץ המשך והתחל בבנייה"
+            this.textField.text = phrase("continueAndBuild");
             this.showNextButton();
             const initialData = {
                 action: 'autoColorClick',
@@ -830,7 +704,7 @@ class Messages {
             console.log(" initialData: " + initialData);
             console.log(" coupleURL: " + coupleURL);
             postDataFuncURL(coupleURL, initialData);
-            this.textField.text = "ניתן להתחיל בבנייה"
+            this.textField.text = phrase("startBuilding");
             currentSession.colorChosen();
         }
     }
@@ -853,7 +727,7 @@ class Messages {
             /// replaced WebSocket send with REST call
             postDataFuncURL(coupleURL, initialData);
 
-            this.textField.text = "לחץ המשך והתחל בבנייה"
+            this.textField.text = phrase("continueAndBuild");
             this.showNextButton();
         } else {
             const initialData = {
@@ -865,7 +739,7 @@ class Messages {
             /// replaced WebSocket send with REST call
             postDataFuncURL(coupleURL, initialData);
 
-            this.textField.text = "ניתן להתחיל בבנייה"
+            this.textField.text = phrase("startBuilding");
             currentSession.colorChosen();
         }
     }

@@ -207,7 +207,8 @@ function createNearMenu(mode) {
         const text1 = new BABYLON.GUI.TextBlock();
         text1.text = title;
         text1.color = color;
-        text1.fontSize = 90;
+        const longestLine = Math.max(...title.split("\n").map(line => line.length));
+        text1.fontSize = longestLine > 6 ? 60 : 90;///longer words (in German) are cut at 90
         text1.fontStyle = "bold";
         button.content = text1;
         return button;
@@ -216,16 +217,16 @@ function createNearMenu(mode) {
     createTouchButton("flipX", "/", "yellow", flipX);
     createTouchButton("flipZ", "---", "yellow", flipZ);//X
     createTouchButton("flipY", "|", "yellow", flipY);
-    createTouchButton("connect", "add\n< <", "yellow", connect);
+    createTouchButton("connect", phrase("btnAdd"), "yellow", connect);
     //createTouchButton("turn\nmodel", "yellow", flipModel);
-    createTouchButton("delete", "delete\n> >", "yellow", removeLastBlock);
-    createTouchButton("red", "red", "red", colorRed);
-    createTouchButton("black", "black", "black", colorBlack);
-    createTouchButton("green", "green", "green", colorGreen);
-    createTouchButton("blue", "blue", "blue", colorBlue);
+    createTouchButton("delete", phrase("btnDelete"), "yellow", removeLastBlock);
+    createTouchButton("red", phrase("btnRed"), "red", colorRed);
+    createTouchButton("black", phrase("btnBlack"), "black", colorBlack);
+    createTouchButton("green", phrase("btnGreen"), "green", colorGreen);
+    createTouchButton("blue", phrase("btnBlue"), "blue", colorBlue);
     if (mode == "record") {
-        createTouchButton("reBuild", "re\nBuild", "yellow", reBuildModelBut);
-        createTouchButton("Save", "Save", "yellow", saveModel);
+        createTouchButton("reBuild", phrase("btnRebuild"), "yellow", reBuildModelBut);
+        createTouchButton("Save", phrase("btnSave"), "yellow", saveModel);
     }
     ///near.scaling - new BABYLON.Vector3(0.6,0.6,0.6);///not working?
     return near;
@@ -763,7 +764,7 @@ function doClickConnection(event) {
         return;///user has to choose first auto/manual color on the green screen
     }
     if (connectionInProcess) {
-        currentSession.doFbMessage("לא ניתן להקליק עד שיושלם חיבור האבן הקודמת", null);
+        currentSession.doFbMessage(phrase("waitForConnection"), null);
         return;
     }
     if (event.source.parent.metadata && event.source.parent.metadata.inModel) {
@@ -772,7 +773,7 @@ function doClickConnection(event) {
             let delButton = (near.children).filter(b => b.name == "delete")[0];
             if (delButton.isVisible && allowReport) {
                 console.log("we can't allow to change model [in doModelConnection] when need to delete");
-                currentSession.doFbMessage("יש למחוק קודם את האבן השגויה", null);
+                currentSession.doFbMessage(phrase("deleteWrongFirst"), null);
                 return;
             }
         }

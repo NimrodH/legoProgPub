@@ -21,6 +21,7 @@
     <script src="https://cdn.babylonjs.com/v9.38.1/gui/babylon.gui.min.js"></script>
     <script src="https://cdn.babylonjs.com/v9.38.1/inspector/babylon.inspector.bundle.js"></script>
 
+    <script src="phrases.js"></script>
     <script src="lego1.js"></script>
     <script src="students.js"></script>
     <script src="messages.js"></script>
@@ -165,7 +166,7 @@
             elementsMenu = BABYLON.MeshBuilder.CreateSphere("elementsMenu", { diameter: 0.01 }, scene);
             elementsMenu.position.x = menuX;
             elementsMenu.position.y = elementsMenuY;
-            elementsMenu.metadata = { labelObj: new FbMessages("תפריט אבני בניין", 1, 1, 0) };
+            elementsMenu.metadata = { labelObj: new FbMessages(phrase("blocksMenu"), 1, 1, 0) };
 
             const b1X5 = meshBlock(scene, 5); b1X5.setParent(elementsMenu); b1X5.position.x = -7;
             const b1X3 = meshBlock(scene, 3); b1X3.setParent(elementsMenu); b1X3.position.x = -1;
