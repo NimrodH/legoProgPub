@@ -51,3 +51,7 @@ With automatic colors on, the color buttons are hidden. Rotating, selecting poin
 - In both: the experiment ID (`experimentId`), if one was entered.
 
 **The saved times do not include the penalty.** For the final score, the experimenter adds 3 minutes to part 1 if `firstColorState` is `auto`, and 2 minutes to part 2 if `secondColorState` is `auto`.
+
+## Recording a model
+
+The steps for recording or changing a model (for researchers) are in [record_model.MD](https://github.com/NimrodH/legoBuyCellCollor/blob/master/record_model.MD), in the `legoBuyCellCollor` project. All the LEGO programs share the recorded models.
