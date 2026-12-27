@@ -6,6 +6,11 @@ A VR (WebXR) experiment built with Babylon.js, in which participants assemble LE
 
 To run it locally, run `python -m http.server 8000` in this folder and open http://localhost:8000. Local runs save to the same database as production.
 
+## See the results
+
+- **Results app:** https://legoviewer.netlify.app/ (the password is in 1Password)
+- **Tables to look for:** `lego_couples` (one record per participant) and `lego_users` (every action during the run)
+
 ## Language
 
 Add `lang` to the address to choose the language of everything the participant sees: `?lang=Hebrew`, `?lang=English` or `?lang=German`. Without it, or with an unsupported language, the app is in Hebrew.
