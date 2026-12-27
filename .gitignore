@@ -1,0 +1,3 @@
+# Word guides stay local: they contain the results app password
+*.doc
+*.docx
