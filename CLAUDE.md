@@ -17,9 +17,9 @@ There is no build, package manager, linter or test suite. Babylon and its plugin
 **There is no test backend.** A local run uses the same AWS endpoints as production (`tableURL`, `coupleURL`, `usersURL` in `lego1.js`). Loading the page writes nothing, but going through the training screens to the end starts a session and writes real records.
 
 - `initUser` overwrites the whole participant record, so reusing a participant's ID erases their stored times and choices.
-- `Session.userId` is the database ID: `experimentId_participantId`, or the participant ID alone when no experiment ID was typed. Use `Session.participantId` (the ID as typed) for even/odd and the test IDs.
-- For test runs use ID `666` (even) or `667` (odd): `enforceTraining` is turned off and the build has 6 stages instead of 44. These still write to the database.
-- Typing the ID `record` or `takePics` opens an authoring mode without the experiment. The on-screen ID keyboard has digits only, so these need a physical keyboard. In `record` mode, Save writes to the model table that drives the experiment. **Save is blocked in AWS** and fails without a message in the app: see "Protection" in `server_backup/README.md` to open it, and block it again afterwards.
+- `Session.userId` is the database ID: `experimentId_participantId`, both mandatory on the ID screen (older records may have the participant ID alone). Use `Session.participantId` (the ID as typed) for even/odd and the test IDs.
+- For test runs use participant ID `666` (even) or `667` (odd): `enforceTraining` is turned off and the build has 6 stages instead of 44. These still write to the database.
+- Typing the ID `record` or `takePics` opens an authoring mode without the experiment (no experiment ID needed). The on-screen ID keyboard has digits only, so these need a physical keyboard. In `record` mode, Save writes to the model table that drives the experiment. **Save is blocked in AWS** and fails without a message in the app: see "Protection" in `server_backup/README.md` to open it, and block it again afterwards.
 
 ## Architecture
 

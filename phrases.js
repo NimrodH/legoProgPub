@@ -78,7 +78,7 @@ const PHRASES = {
             "יש ללחוץ (להקליק) בתוך כל שדה שחור",
             "ולאחר שנפתחה המקלדת, להזין את",
             "המספרים שקיבלת ממנהלת הניסוי",
-            "אם לא קיבלת מספר ניסוי, יש להשאירו ריק",
+            "חובה למלא את שני המספרים",
             "לסיום לחצ/י המשך",
             "",
             "",
@@ -90,7 +90,7 @@ const PHRASES = {
             "Click inside each black field and, when the",
             "keyboard opens, enter the numbers you received",
             "from the experimenter",
-            "If you did not get an experiment number, leave it empty",
+            "Both numbers are required",
             "When you are done, click Continue",
             "", "", "", "", ""
         ],
@@ -98,7 +98,7 @@ const PHRASES = {
             "Klicken Sie in jedes schwarze Feld und geben Sie über die",
             "Tastatur die Nummern ein, die Sie von der",
             "Versuchsleitung erhalten haben",
-            "Ohne Versuchsnummer lassen Sie das Feld bitte leer",
+            "Beide Nummern sind erforderlich",
             "Klicken Sie zum Abschluss auf Weiter",
             "", "", "", "", ""
         ]

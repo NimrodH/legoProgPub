@@ -25,7 +25,7 @@ Each participant works and decides **alone**.
 
 ### Experiment ID and participant ID
 
-The experimenter gives each participant a participant ID and, optionally, an experiment ID. Both are entered on the same screen. With an experiment ID, the participant's results are saved under `experiment_participant` (e.g. `11_830`), so the same participant ID can be used in different experiments. Without one, they are saved under the participant ID alone.
+The experimenter gives each participant an experiment ID and a participant ID. Both are entered on the same screen, and both are required: the Continue button stays disabled until they are filled in. The participant's results are saved under `experiment_participant` (e.g. `11_830`), so the same participant ID can be used in different experiments. Older records, from when the experiment ID was optional, may be saved under the participant ID alone.
 
 The participant ID (not the experiment ID) sets the starting condition:
 
@@ -38,7 +38,7 @@ Use a new participant ID for every participant in an experiment: starting a sess
 
 ### Steps
 
-1. **Start.** Read the green board, press המשך (Continue), and enter the experiment ID (if there is one) and the participant ID.
+1. **Start.** Read the green board, press המשך (Continue), and enter the experiment ID and the participant ID.
 2. **Training.** Practice selecting a block, coloring it, rotating it, selecting a model, and adding and removing blocks. Practice clicks are not saved.
 3. **Choice for part 1.** Even IDs choose automatic or manual colors on the board, and can't start building until they do. Odd IDs are told to choose the colors themselves.
 4. **Part 1 (22 steps).** Follow the picture for each step. After a wrong connection, delete the block and try again. The clock starts at the first attempt to connect the second block, and wrong attempts don't restart it.
@@ -53,7 +53,7 @@ With automatic colors on, the color buttons are hidden. Rotating, selecting poin
 
 - Per participant: the first and second color choices (`firstColorState`, `secondColorState`: `auto` or `manual`) and the time of each part (`part1Time`, `part2Time`).
 - Per click: every action, including whether each connection was correct.
-- In both: the experiment ID (`experimentId`), if one was entered.
+- In both: the experiment ID (`experimentId`). Older records may not have one.
 
 **The saved times do not include the penalty.** For the final score, the experimenter adds 3 minutes to part 1 if `firstColorState` is `auto`, and 2 minutes to part 2 if `secondColorState` is `auto`.
 

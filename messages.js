@@ -237,15 +237,21 @@ class Messages {
 
         this.nextButton.isEnabled = false;
 
-        this.addIdField("experimentId", phrase("experimentIdLabel"), "170px");
+        let experimentIdField = this.addIdField("experimentId", phrase("experimentIdLabel"), "170px");
         let userIdField = this.addIdField("id", phrase("participantIdLabel"), "-170px");
-        ///the experiment ID is optional, the user ID is not
-        userIdField.onTextChangedObservable.add(() => this.nextButton.isEnabled = userIdField.text.trim() !== "");
+        ///both IDs are mandatory. only the authoring modes (record, takePics) need no experiment ID
+        const updateNextButton = () => {
+            let id = userIdField.text.trim();
+            let isAuthoring = id == "record" || id == "takePics";
+            this.nextButton.isEnabled = id !== "" && (isAuthoring || experimentIdField.text.trim() !== "");
+        };
+        experimentIdField.onTextChangedObservable.add(updateNextButton);
+        userIdField.onTextChangedObservable.add(updateNextButton);
 
         const keyboard = new BABYLON.GUI.VirtualKeyboard("vkb");
         keyboard.addKeysRow(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "\u2190"]);
         ///one keyboard for both fields: it types into the field that was clicked last
-        keyboard.connect(this.advancedTexture.getControlByName("experimentId"));
+        keyboard.connect(experimentIdField);
         keyboard.connect(userIdField);
         keyboard.top = "-10px";
         keyboard.scaleY = 2;

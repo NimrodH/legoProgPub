@@ -28,9 +28,9 @@ async function saveUserAction(actionType, ActionDetails, actionId, block, model,
 
 
 class Session {
-    userId;///the ID in the database: experimentId_participantId, or only participantId when there is no experiment ID
+    userId;///the ID in the database: experimentId_participantId (only participantId in takePics mode, which has no experiment ID)
     participantId;///the user ID as typed. use it (not userId) for even/odd and for the test users 666, 667
-    experimentId;///empty string when not given
+    experimentId;///mandatory in the experiment. empty string only in takePics mode
     actionId = 0;/// running number for any action (click) the user done - to be used on the database table
     connectedStage = 0;///the order number of true conection action (no matter which model) in the session
     group;///each group handle differant no. of models when training
